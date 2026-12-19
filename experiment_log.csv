@@ -1,0 +1,10 @@
+date,experiment,model,split_type,hyperparameters,val_accuracy,test_accuracy,time_sec,notes
+2026-12-19 18:03:00,Split comparison (random),NumPy MLP H=190,random,"epochs=15, bs=128, Adam lr=3e-3, reg=1e-4, drop=0.2",0.9809,,50.15,Leaky random split for gap demonstration
+2026-12-19 18:05:13,B1.5 Main NumPy MLP,FC(190)-BN-ReLU-Drop-FC(190)-BN-ReLU-FC(43),track,"epochs=40, bs=128, Adam lr=3e-3, CosineLR, reg=2e-4, drop=0.2",0.8591,0.8373,133.05,"H=190, seed=2759"
+2026-12-19 18:05:53,B3.2 Exp1 Baseline CNN,BaselineCNN,track,"epochs=20, no aug, AdamW lr=2e-3",0.9511,,95.48,
+2026-12-19 18:12:25,B3.2 Exp1 Baseline CNN,BaselineCNN,track,"epochs=25, no aug, AdamW lr=2e-3",0.9597,,55.58,
+2026-12-19 18:13:11,B3.2 Exp2 Baseline + Aug,BaselineCNN,track,"epochs=30, GPU Affine+Jitter+Erasing",0.9695,,45.85,
+2026-12-19 18:18:44,B3.2 Exp3 ResSE-Net,GTSRBResSENet,track,"epochs=40, Aug, LS=0.05, OneCycleLR",0.9941,,332.28,
+2026-12-19 18:19:03,B2.3 NumPy CNN,Conv(16)-BN-MP-Conv(32)-BN-MP-Conv(48)-BN-MP-FC(128)-FC(43),track,"epochs=16, bs=128, Adam lr=3e-3, CosineLR, reg=1e-4, NumPy shift+jitter aug",0.9447,0.9319,805.20,"avg_epoch=50.3s, seed=2759"
+2026-12-19 18:31:17,B3.2 Exp4 ResSE Ensemble+TTA,3x GTSRBResSENet,track,"3 seeds x 40 epochs, Aug, LS=0.05, 5x TTA",0.9934,0.9944,1051.60,
+2026-12-19 18:37:49,B3.3 Class-Weighted ResSE,GTSRBResSENet (weighted),track,"epochs=40, inv-sqrt class weights, Aug, LS=0.05",0.9947,0.9930,375.02,

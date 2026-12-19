@@ -1,0 +1,7 @@
+{
+  "overfit_epochs_to_100": 3,
+  "random_split_val_acc": 0.9808558558558559,
+  "track_split_val_acc": 0.8590909090909091,
+  "test_acc": 0.83729216152019,
+  "elapsed_sec": 133.05033779144287
+}
