@@ -149,9 +149,15 @@ display(Image("figures/b3_top_confusions.png"))
 """))
 
     cells.append(md("""
-**Class Imbalance Discussion:**
-- The weakest classes are not always identical to the 5 rarest classes: visual ambiguity (e.g., speed limits `30` vs `50` vs `80`, or triangular warning signs with fine inner icons under motion blur and low lighting at 32×32 resolution) makes certain frequent classes just as hard as rare ones.
-- Inverse square-root class weighting improves recall on rare/underrepresented classes and boosts balanced accuracy with minimal trade-off in overall accuracy.
+**Class Imbalance & Error Analysis (B3.3):**
+- **Are the weakest classes the rare ones?** **No** — there is **zero overlap** between the 5 rarest classes (`[0, 19, 37, 29, 24]`, unweighted mean recall `99.78%`) and the 5 weakest classes (`[21, 23, 30, 7, 12]`, unweighted mean recall `91.57%`).
+- **What makes a class hard?** Visual similarity and low-resolution fine details rather than pure sample count:
+  - *Double curve (21), Slippery road (23), Beware of ice/snow (30)* all share the same red-bordered white triangle with tiny dark inner symbols that blur heavily at `32×32` resolution.
+  - *Speed limit 100 (7)* differs from other speed limits (`60`, `80`, `120`) only by small digits inside a circle.
+- **Effect of inverse square-root class weighting:** Balanced accuracy improves from **`98.65%` → `99.22%`** (`+0.57%`), overall test accuracy rises from `98.89%` → `99.30%`, and mean recall of the 5 weakest classes jumps dramatically from **`91.57%` → `98.43%`** (`+6.86%`).
+- **Explanation of the two most frequent confusions (shown above):**
+  1. **Class 3 (`Speed limit 60 km/h`) → Class 5 (`Speed limit 80 km/h`), 29 errors:** Both signs have identical circular red-ring geometry; under motion blur, shadows, or low contrast at `32×32`, the digit `6` visually merges into `8`.
+  2. **Class 12 (`Priority road`) → Class 15 (`No vehicles`), 16 errors:** Under extreme overexposure, glare, or angled views, the yellow diamond inside the white border washes out and resembles the empty white circle of "No vehicles".
 """))
 
     cells.append(md("""
