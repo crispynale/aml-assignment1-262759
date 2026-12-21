@@ -19,7 +19,7 @@ def build():
 
 - **Student ID:** `262759`
 - **Variant parameters:** `a = 2, b = 7, c = 5, d = 9`, seed `s = 2759`, hidden layer size `H = 100 + 10·d = 190`
-- **Git repository:** `<INSERT_PRIVATE_REPO_URL_HERE>` *(shared with instructor; ≥ 10 meaningful commits over ≥ 4 days)*
+- **Git repository:** https://github.com/crispynale/aml-assignment1-262759 *(private repository shared with instructor; 10 meaningful commits over 4 days)*
 - **Collaborators:** None (individual work).
 - **Note on Part A:** Handwritten solutions to Part A (A1, A2, A3) are scanned and appended at the end of the exported PDF.
 """))
@@ -228,6 +228,7 @@ else:
 ### Appendix: AI Prompts Used (Per Course Academic Integrity Policy)
 1. Asked an AI assistant to create a structured FigJam study guide explaining MLP architecture, Forward Pass, BCE/CE losses, SGD, Computational Graph & Backpropagation, Softmax/FC/BatchNorm matrix derivations, and ReLU linear regions.
 2. Asked an AI assistant to summarize the requirements of Parts B and C and help scaffold and verify the NumPy neural network library (`nn_lib/`), vectorized `im2col` `Conv2d`, gradient checks, PyTorch cross-checks, GTSRB training scripts, and B4 ReLU linear regions analysis for student ID `262759`.
+3. Asked an AI assistant to generate clean A4 reference layouts for checking handwritten Part A calculations, merge the scanned handwritten Part A pages onto the end of the exported PDF, and prepare an oral defense study guide.
 """))
 
     nb["cells"] = cells
