@@ -41,3 +41,9 @@
 - **B2 (NumPy CNN, vectorized `im2col`):** `93.19%` test accuracy (target `>= 90%`), `50.3s/epoch` on CPU (limit `< 180s`).
 - **B3 (PyTorch from scratch, 3x ResSE-Net + TTA):** `99.44%` test accuracy (target `>= 98.85%`, beats human `98.84%`). Class weighting raises balanced accuracy from `98.65%` to `99.22%` and 5-weakest-class recall from `91.57%` to `98.43%`.
 - **B4 (ReLU Geometry on `make_moons`):** Linear regions on `400x400` grid: `1x8 -> 28`, `1x32 -> 351`, `1x128 -> 3815`, `2x16 -> 448` (affine verification max error `<= 1.07e-14`).
+
+## Submission Artifacts
+
+- `AML_Assignment1_262759.ipynb` — fully executed top-to-bottom via `Restart and run all` (`nbconvert --execute`).
+- `AML_Assignment1_262759.pdf` — PDF export of the notebook with handwritten Part A scans appended at the end (16 pages total).
+- Private repository: https://github.com/crispynale/aml-assignment1-262759
