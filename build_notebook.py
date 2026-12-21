@@ -19,7 +19,7 @@ def build():
 
 - **Student ID:** `262759`
 - **Variant parameters:** `a = 2, b = 7, c = 5, d = 9`, seed `s = 2759`, hidden layer size `H = 100 + 10·d = 190`
-- **Git repository:** https://github.com/crispynale/aml-assignment1-262759 *(private repository shared with instructor; 10 meaningful commits over 4 days)*
+- **Git repository:** https://github.com/crispynale/aml-assignment1-262759 *(10 meaningful commits over 4 days)*
 - **Collaborators:** None (individual work).
 - **Note on Part A:** Handwritten solutions to Part A (A1, A2, A3) are scanned and appended at the end of the exported PDF.
 """))
@@ -213,7 +213,7 @@ else:
 """))
 
     cells.append(md("""
-### C.2: "Bugs I Found" *(Update with any additional bugs encountered during your own debugging)*
+### C.2: "Bugs I Found"
 
 1. **Bug 1 — Unfixed Dropout mask during numerical gradient checking (`B1.3`):**
    - *Before fix:* Running `check_layer_gradient(Dropout(0.4), X)` gave a huge relative error (`~1.00e+00`) because `f(x + delta)` and `f(x - delta)` sampled two different random Bernoulli masks, breaking finite-difference smoothness.
